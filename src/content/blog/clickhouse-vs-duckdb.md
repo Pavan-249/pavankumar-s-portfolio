@@ -1,5 +1,6 @@
 ---
 title: "ClickHouse vs DuckDB on Real FHIR Data: What the Benchmark Actually Shows"
+seoTitle: "ClickHouse vs DuckDB Benchmark on Real FHIR Clinical Data"
 date: 2026-05-15
 description: "A benchmark comparing ClickHouse and DuckDB on four clinical analytics queries against 28,709 patients and 14.8 million observations. With internals to explain why the numbers look the way they do."
 tags: ["ClickHouse", "DuckDB", "data-engineering", "benchmarks", "healthcare"]

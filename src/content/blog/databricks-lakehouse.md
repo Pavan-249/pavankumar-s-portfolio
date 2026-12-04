@@ -1,5 +1,6 @@
 ---
 title: "The AI Didn't Hallucinate. The Data Did."
+seoTitle: "Why the Databricks Lakehouse Exists: Delta Lake Time Travel"
 date: 2026-05-22
 description: "A story about Emma, 8,000 gallons of oat milk, a rogue IoT sensor, and why the Databricks Lakehouse architecture exists. Built for the DAIS 2026 Community Challenge."
 tags: ["Databricks", "Delta Lake", "lakehouse", "data-engineering", "time-travel"]

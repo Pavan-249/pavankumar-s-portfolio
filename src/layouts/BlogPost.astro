@@ -1,18 +1,63 @@
 ---
 import Layout from './Layout.astro';
+import { OG_IMAGE, RESUME_PDF, articleTitle, breadcrumbs, formatDate, personRef, websiteId } from '../lib/seo';
+
+interface RelatedPost {
+  slug: string;
+  title: string;
+  date: Date;
+}
 
 interface Props {
   title: string;
+  seoTitle?: string;
   date: Date;
   description: string;
   tags?: string[];
+  related?: RelatedPost[];
 }
 
-const { title, date, description, tags } = Astro.props;
-const formatted = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const { title, seoTitle, date, description, tags, related = [] } = Astro.props;
+const formatted = formatDate(date, { month: 'long', day: 'numeric', year: 'numeric' });
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const url = new URL(Astro.url.pathname.replace(/\/$/, ''), site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      headline: title,
+      description,
+      datePublished: date.toISOString(),
+      author: personRef(site),
+      publisher: personRef(site),
+      image: new URL(OG_IMAGE, site).href,
+      mainEntityOfPage: url,
+      url,
+      isPartOf: { '@id': websiteId(site) },
+      keywords: tags?.join(', '),
+      inLanguage: 'en',
+    },
+    breadcrumbs(site, [
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: title, path: Astro.url.pathname.replace(/\/$/, '') },
+    ]),
+  ],
+};
 ---
 
-<Layout title={`${title} | Pavankumar Suresh`} description={description} themeScope="blog" defaultTheme="dark">
+<Layout
+  title={articleTitle(seoTitle ?? title)}
+  description={description}
+  themeScope="blog"
+  defaultTheme="dark"
+  type="article"
+  article={{ publishedTime: date, tags }}
+  jsonLd={jsonLd}
+>
 
   <nav class="nav" style="position:sticky;top:0;z-index:100">
     <a href="/" class="logo">pk<em>.</em></a>
@@ -30,11 +75,11 @@ const formatted = date.toLocaleDateString('en-US', { month: 'long', day: 'numeri
         </span>
         <span class="sr-only" data-theme-toggle-text>dark</span>
       </button>
-      <a href="/resume.pdf" class="nav-cta" target="_blank" rel="noopener">resume →</a>
+      <a href={RESUME_PDF} class="nav-cta" target="_blank" rel="noopener">resume →</a>
     </div>
   </nav>
 
-  <div class="post-layout">
+  <main class="post-layout">
 
     <aside class="toc" id="toc-sidebar">
       <div class="toc-inner">
@@ -51,7 +96,8 @@ const formatted = date.toLocaleDateString('en-US', { month: 'long', day: 'numeri
       <h1 class="post-title">{title}</h1>
 
       <div class="post-meta">
-        <span class="post-date">{formatted}</span>
+        <span class="post-date">By <a href="/" rel="author" class="post-author">Pavankumar Suresh</a></span>
+        <time class="post-date" datetime={date.toISOString().slice(0, 10)}>{formatted}</time>
         {tags && tags.length > 0 && (
           <div class="post-tags">
             {tags.map(t => <span class="tag">{t}</span>)}
@@ -62,9 +108,23 @@ const formatted = date.toLocaleDateString('en-US', { month: 'long', day: 'numeri
       <div class="prose">
         <slot />
       </div>
+
+      {related.length > 0 && (
+        <nav class="related-posts" aria-labelledby="related-heading">
+          <h2 id="related-heading" class="toc-label">Related posts</h2>
+          {related.map((post) => (
+            <a href={`/blog/${post.slug}`} class="blog-list-item">
+              <span class="bli-title">{post.title}</span>
+              <div class="bli-right">
+                <span class="bli-date">{formatDate(post.date, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              </div>
+            </a>
+          ))}
+        </nav>
+      )}
     </article>
 
-  </div>
+  </main>
 
 </Layout>
 

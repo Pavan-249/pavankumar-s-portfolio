@@ -1,5 +1,6 @@
 ---
 title: "Connecting LanceDB to PuppyGraph: Building the Proxy That Should Not Exist"
+seoTitle: "Connecting LanceDB to PuppyGraph Through a DuckDB Proxy"
 date: 2026-05-10
 description: "How I built a working connector between LanceDB and PuppyGraph using a DuckDB Postgres-wire proxy, and the LEFT JOIN rewrite that finally made it work."
 tags: ["DuckDB", "LanceDB", "PuppyGraph", "graph-databases", "open-source"]

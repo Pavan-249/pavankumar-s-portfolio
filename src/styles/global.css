@@ -1084,6 +1084,7 @@ html[data-theme="light"] .prose pre code span { color: var(--shiki-light, var(--
 .prose img {
   width: 100%;
   max-width: 100%;
+  height: auto;
   border-radius: 10px;
   border: 1px solid var(--border);
   margin: 2rem auto;
@@ -1203,3 +1204,9 @@ html[data-theme="light"] .prose pre code span { color: var(--shiki-light, var(--
   .work-role-line, .work-desc { margin-left: 0; }
   .philosophy-grid { grid-template-columns: 1fr; gap: 16px; }
 }
+
+/* ---- ARTICLE BYLINE + RELATED POSTS (internal linking) ---- */
+.post-author { color: inherit; text-decoration: none; }
+.post-author:hover { color: var(--text); }
+.related-posts { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border-dim); }
+.related-posts .blog-list-item:first-of-type { padding-top: 0; }

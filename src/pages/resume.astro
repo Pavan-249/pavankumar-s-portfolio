@@ -1,0 +1,241 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { RESUME_PDF, breadcrumbs, person, websiteId } from '../lib/seo';
+
+// Content mirrors the current PDF resume (phone number intentionally omitted).
+const site = Astro.site ?? new URL(Astro.url.origin);
+const pageUrl = new URL('/resume', site).href;
+const pdfUrl = new URL(RESUME_PDF, site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Pavankumar Suresh Resume, Data Engineer',
+      isPartOf: { '@id': websiteId(site) },
+      inLanguage: 'en',
+      mainEntity: person(site),
+      associatedMedia: {
+        '@type': 'DigitalDocument',
+        name: 'Pavankumar Suresh - Data Engineer Resume (PDF)',
+        url: pdfUrl,
+        encodingFormat: 'application/pdf',
+        author: { '@id': person(site)['@id'] },
+      },
+    },
+    breadcrumbs(site, [
+      { name: 'Home', path: '/' },
+      { name: 'Resume', path: '/resume' },
+    ]),
+  ],
+};
+
+const experience = [
+  {
+    company: 'Austin Lab, University of Washington',
+    role: 'Research Data Engineer',
+    dates: 'Mar 2026 - Present',
+    place: 'Seattle, WA',
+    url: 'https://www.washington.edu/',
+    logo: 'https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128',
+    bullets: [
+      'Engineered an AWS ELT pipeline using S3, Lambda and EventBridge, processing 1.3M+ records across 5 air-quality instruments with SQLite offline buffering, checkpointed retries, schema normalization and deduplication.',
+      'Built the serving and governance layer (API Gateway, Cognito, DynamoDB, CloudWatch): a researcher API for time-series aggregates and exports, MFA with role-based access, and per-instrument freshness alerting.',
+    ],
+  },
+  {
+    company: 'PuppyGraph',
+    role: 'Solutions Architect Intern',
+    dates: 'Jun 2026 - Sep 2026',
+    place: 'Seattle, WA',
+    url: 'https://www.puppygraph.com/',
+    logo: 'https://ui-avatars.com/api/?name=PG&background=18181b&color=fff&bold=true&size=128',
+    bullets: [
+      'Built an ontology-backed Iceberg demo for AI agents using PuppyGraph and AWS Glue; co-presented the architecture with AWS at the NYC Apache Iceberg Meetup (Aug 2026).',
+      'Enabled AI agents to discover graph schemas, invoke query tools, and analyze relationships through natural-language interactions by building MCP-based integrations connecting Claude to PuppyGraph.',
+    ],
+  },
+  {
+    company: 'Kimberly-Clark',
+    role: 'Data Engineer',
+    dates: 'Aug 2023 - Aug 2025',
+    place: 'Bengaluru, India',
+    url: 'https://www.kimberly-clark.com/',
+    logo: 'https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128',
+    bullets: [
+      'Built an automated pricing engine for 30+ Huggies SKUs using Azure Data Factory, Databricks and Data Lakes, contributing to a 2.14% revenue increase in June 2024.',
+      'Engineered a Power BI reporting solution leveraging SQL queries against SAP HANA to process 3,000+ monthly distributor claims across 6 APAC markets, reducing manual reporting requests by 80%.',
+      'Migrated production storage to Azure Blob Storage, reconfigured access controls and refactored 20+ Databricks notebooks with zero downtime.',
+    ],
+  },
+  {
+    company: 'Kimberly-Clark',
+    role: 'Data Engineering Intern',
+    dates: 'Jan 2023 - Jul 2023',
+    place: 'Bengaluru, India',
+    url: 'https://www.kimberly-clark.com/',
+    logo: 'https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128',
+    bullets: [
+      'Developed anomaly detection models in PySpark for scalable log processing. Built Power BI dashboards that identified 50+ security findings in 3 months.',
+      'Analysed 200+ phishing emails and presented findings through Power BI reports to design organization-wide training programs.',
+    ],
+  },
+];
+
+const skills: [string, string[]][] = [
+  ['Programming & Analytics', ['Python', 'SQL', 'R', 'Power BI', 'Tableau', 'Machine learning']],
+  ['Data Engineering', ['Apache Spark', 'Databricks', 'Kafka', 'Airflow', 'dbt', 'Apache Iceberg', 'Data modeling', 'ETL / ELT', 'Data quality', 'Performance tuning', 'Delta Lake', 'Dagster', 'Batch processing']],
+  ['Cloud & Data Platforms', ['AWS', 'Azure', 'GCP', 'S3', 'Lambda', 'Redshift', 'Data warehousing', 'Snowflake', 'PostgreSQL']],
+  ['Orchestration & Automation', ['Docker', 'Terraform', 'CI/CD', 'Monitoring', 'Kubernetes']],
+  ['Machine Learning & AI', ['LLMs', 'Experimentation']],
+];
+
+const certifications = ['Databricks Certified Data Engineer Professional', 'AWS Certified Cloud Practitioner', 'Microsoft Azure Fundamentals'];
+
+const projects = [
+  {
+    name: 'Seattle Smoke Watch',
+    url: 'https://github.com/Pavan-249',
+    desc: 'Built a GCP streaming lakehouse for PurpleAir and EPA AirNow data using Pub/Sub, Flink, Iceberg and BigQuery, with event-time processing, deduplication and Airflow backfills for late sensor readings.',
+    tags: ['GCP', 'Flink', 'Iceberg', 'BigQuery'],
+  },
+  {
+    name: 'Stabilizing Business Metrics',
+    url: 'https://github.com/Pavan-249/Stabilizing-Business-Metrics-Under-Late-and-Duplicate-Event-Ingestion',
+    desc: 'Designed a Kafka - Spark streaming pipeline processing 50K+ ticket purchase events, and built layered analytics models in dbt following the Medallion Architecture on DuckDB to support consistent metrics.',
+    tags: ['Kafka', 'Spark', 'dbt', 'DuckDB'],
+  },
+  {
+    name: 'SupplyAgent',
+    url: 'https://github.com/Pavan-249/supplychain-audit-databricks',
+    desc: 'Built a 4-stage Databricks workflow with SQL, Delta Lake and LLMs, using bi-temporal tracking and Delta Time Travel for reproducible audits and point-in-time reconstruction.',
+    tags: ['Databricks', 'Delta Lake', 'LLMs'],
+  },
+];
+
+const education = [
+  { school: 'University of Washington, Seattle', degree: 'Master of Science in Data Science', dates: 'Sep 2025 - Mar 2027', gpa: '3.93/4' },
+  { school: 'Vellore Institute of Technology, Vellore, India', degree: 'Bachelor of Engineering in Computer Science and Engineering', dates: 'Jul 2019 - Aug 2023', gpa: '3.93/4' },
+];
+---
+
+<Layout
+  title="Data Engineer Resume | Pavankumar Suresh | Databricks Certified"
+  description="Resume of Pavankumar Suresh, a Seattle Data Engineer and Databricks Certified Data Engineer Professional: AWS, Azure, Spark, Apache Iceberg. Download the PDF."
+  jsonLd={jsonLd}
+>
+
+  <nav class="nav">
+    <a href="/" class="logo">pk<em>.</em></a>
+    <div class="nav-links">
+      <a href="/#work"     class="nl"><kbd>[w]</kbd>Work Experience</a>
+      <a href="/#projects" class="nl"><kbd>[p]</kbd>Projects</a>
+      <a href="/blog"      class="nl"><kbd>[b]</kbd>Blog</a>
+    </div>
+    <a href={RESUME_PDF} class="nav-cta" target="_blank" rel="noopener">Resume PDF &rarr;</a>
+  </nav>
+
+  <main class="resume-page">
+    <header class="resume-head">
+      <h1 class="blog-page-title">Pavankumar Suresh</h1>
+      <p class="resume-tag">Data Engineer &middot; Databricks Certified Data Engineer Professional &middot; Seattle, WA</p>
+      <p class="resume-summary">Databricks Certified Data Engineer Professional with experience in data pipelines, APIs, and CI/CD using Databricks, Python, AWS, and Azure.</p>
+      <div class="btns">
+        <a href={RESUME_PDF} class="btn-p" type="application/pdf">Download PDF resume</a>
+        <a href="mailto:pavands@uw.edu" class="btn-s">Email</a>
+        <a href="https://www.linkedin.com/in/pavankumar-suresh/" class="btn-s" target="_blank" rel="noopener me">LinkedIn</a>
+        <a href="https://github.com/Pavan-249" class="btn-s" target="_blank" rel="noopener me">GitHub</a>
+      </div>
+    </header>
+
+    <section class="sec visible" aria-labelledby="experience">
+      <h2 id="experience" class="sec-label">* Experience</h2>
+      <div class="work-list">
+        {experience.map(job => (
+          <div class="work-item">
+            <div class="work-header">
+              <a href={job.url} target="_blank" rel="noopener" class="work-logo">
+                <img src={job.logo} width="40" height="40" loading="lazy" decoding="async" alt={job.company} />
+              </a>
+              <h3 class="work-company">{job.company}</h3>
+            </div>
+            <p class="work-role-line">{job.role} &middot; {job.dates} &middot; {job.place}</p>
+            <ul class="work-desc resume-bullets">
+              {job.bullets.map(b => <li>{b}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec visible" aria-labelledby="skills">
+      <h2 id="skills" class="sec-label">* Skills</h2>
+      {skills.map(([group, items]) => (
+        <div class="resume-skill-group">
+          <h3 class="phil-title">{group}</h3>
+          <div class="stack-wrap">{items.map(s => <span class="sk">{s}</span>)}</div>
+        </div>
+      ))}
+    </section>
+
+    <section class="sec visible" aria-labelledby="certifications">
+      <h2 id="certifications" class="sec-label">* Certifications</h2>
+      <div class="stack-wrap">{certifications.map(c => <span class="sk">{c}</span>)}</div>
+    </section>
+
+    <section class="sec visible" aria-labelledby="projects">
+      <h2 id="projects" class="sec-label">* Projects</h2>
+      <div class="pgrid">
+        {projects.map(p => (
+          <a href={p.url} class="pcard" target="_blank" rel="noopener">
+            <div class="pname">{p.name}</div>
+            <div class="pdesc">{p.desc}</div>
+            <div class="ptags">{p.tags.map(t => <span class="pt">{t}</span>)}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec visible" aria-labelledby="education">
+      <h2 id="education" class="sec-label">* Education</h2>
+      <div class="resume-edu">
+        {education.map(e => (
+          <div class="work-item">
+            <h3 class="work-company">{e.school}</h3>
+            <p class="work-role-line resume-edu-line">{e.degree} &middot; {e.dates} &middot; GPA {e.gpa}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec visible" aria-labelledby="more">
+      <h2 id="more" class="sec-label">* More</h2>
+      <p class="resume-summary">
+        Read my <a href="/blog">data engineering blog</a>, including
+        <a href="/blog/puppygraph-what-it-is">what PuppyGraph does</a> and
+        <a href="/blog/databricks-lakehouse">why the Databricks Lakehouse exists</a>, or go back to the
+        <a href="/">homepage</a>.
+      </p>
+    </section>
+  </main>
+
+</Layout>
+
+<style>
+  .resume-head { padding: 56px 40px 8px; max-width: 960px; }
+  .resume-tag { color: var(--text-warm); font-size: 15px; font-weight: 500; margin-top: 10px; }
+  .resume-summary { color: var(--text-muted); font-size: 15px; line-height: 1.75; margin: 16px 0 24px; max-width: 760px; }
+  .resume-summary a { color: var(--text); }
+  .resume-bullets { padding-left: 18px; list-style: disc; }
+  .resume-bullets li { margin-top: 6px; }
+  .resume-skill-group + .resume-skill-group { margin-top: 22px; }
+  .resume-skill-group .phil-title { margin-bottom: 12px; }
+  .resume-edu { display: flex; flex-direction: column; gap: 28px; }
+  .resume-edu-line { margin-left: 0; margin-top: 6px; }
+  @media (max-width: 768px) {
+    .resume-head { padding: 40px 20px 4px; }
+  }
+</style>
