@@ -6,21 +6,39 @@ export async function getStaticPaths() {
   const posts = (await getCollection('blog'))
     .filter(post => !post.data.draft || import.meta.env.DEV);
 
+  // Related posts: most shared tags first (case-insensitive), then newest.
+  const tagSet = (tags: string[] = []) => new Set(tags.map(t => t.toLowerCase()));
+  const relatedFor = (post: (typeof posts)[number]) => {
+    const mine = tagSet(post.data.tags);
+    return posts
+      .filter(other => other.slug !== post.slug)
+      .map(other => ({
+        other,
+        shared: [...tagSet(other.data.tags)].filter(t => mine.has(t)).length,
+      }))
+      .filter(({ shared }) => shared > 0)
+      .sort((a, b) => b.shared - a.shared || b.other.data.date.valueOf() - a.other.data.date.valueOf())
+      .slice(0, 3)
+      .map(({ other }) => ({ slug: other.slug, title: other.data.title, date: other.data.date }));
+  };
+
   return posts.map(post => ({
     params: { slug: post.slug },
-    props:  { post },
+    props:  { post, related: relatedFor(post) },
   }));
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await post.render();
 ---
 
 <BlogPost
   title={post.data.title}
+  seoTitle={post.data.seoTitle}
   date={post.data.date}
   description={post.data.description}
   tags={post.data.tags}
+  related={related}
 >
   <Content />
 </BlogPost>

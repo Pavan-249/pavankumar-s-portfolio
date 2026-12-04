@@ -1,5 +1,6 @@
 ---
 title: "Lineage Is a Graph Problem: Tracing Revenue to Raw Data With PuppyGraph"
+seoTitle: "Data Lineage as a Graph: Tracing Revenue With PuppyGraph"
 date: 2026-06-17
 description: "A working demo that puts business terms and dbt lineage into one open graph on Databricks, queried with openCypher in PuppyGraph, and grounds an AI agent's answer in that graph instead of a guess."
 tags: ["Databricks", "Unity Catalog", "dbt", "PuppyGraph", "knowledge-graph", "data-lineage", "MCP", "data-engineering"]

@@ -6,6 +6,8 @@ const blog = defineCollection({
     title: z.string(),
     date: z.date(),
     description: z.string(),
+    // Optional <title> for search results when the on-page headline is long or not descriptive.
+    seoTitle: z.string().optional(),
     tags: z.array(z.string()).optional(),
     draft: z.boolean().optional().default(false),
   }),

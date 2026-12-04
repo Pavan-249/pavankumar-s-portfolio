@@ -1,18 +1,47 @@
 ---
 import '../styles/global.css';
+import { OG_IMAGE, OG_IMAGE_ALT, SITE_NAME } from '../lib/seo';
 
 interface Props {
   title: string;
   description?: string;
   themeScope?: 'site' | 'blog';
   defaultTheme?: 'dark' | 'light';
+  /** Open Graph type. Articles also emit article:* tags. */
+  type?: 'website' | 'article';
+  image?: string;
+  imageAlt?: string;
+  article?: { publishedTime: Date; tags?: string[] };
+  /** JSON-LD document; serialised into a single ld+json script. */
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
 }
 const {
   title,
-  description = 'Data Engineer and MSDS student at UW Seattle. Building open-source tools at the intersection of data engineering and AI.',
+  description = 'Databricks Certified Data Engineer in Seattle. MS Data Science at the University of Washington.',
   themeScope = 'site',
   defaultTheme = 'dark',
+  type = 'website',
+  image = OG_IMAGE,
+  imageAlt = OG_IMAGE_ALT,
+  article,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
+
+// One canonical form per page: absolute, no trailing slash (except the root), no index.html.
+const site = Astro.site ?? new URL(Astro.url.origin);
+let canonicalPath = Astro.url.pathname.replace(/index\.html$/, '');
+if (canonicalPath.length > 1 && canonicalPath.endsWith('/')) canonicalPath = canonicalPath.slice(0, -1);
+const canonical = new URL(canonicalPath, site).href;
+const ogImage = new URL(image, site).href;
+
+// Search Console / Bing Webmaster verification tokens, set as Vercel environment variables.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
+
+// Escape "<" so content can never close the script element early.
+const ldJson = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 ---
 <!doctype html>
 <html lang="en" data-theme={defaultTheme} data-theme-scope={themeScope}>
@@ -20,9 +49,30 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta name="author" content={SITE_NAME} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content={ogImage} />
+    {image === OG_IMAGE && <meta property="og:image:width" content="1200" />}
+    {image === OG_IMAGE && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={imageAlt} />
+    {article && <meta property="article:published_time" content={article.publishedTime.toISOString()} />}
+    {article && <meta property="article:author" content={new URL('/', site).href} />}
+    {article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {ldJson && <script type="application/ld+json" set:html={ldJson} />}
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <script is:inline>

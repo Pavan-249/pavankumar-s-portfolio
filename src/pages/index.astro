@@ -1,6 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { RESUME_PDF, formatDate, person, website } from '../lib/seo';
+
+const site = Astro.site ?? new URL(Astro.url.origin);
+const homeUrl = new URL('/', site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    website(site),
+    {
+      '@type': 'ProfilePage',
+      '@id': `${homeUrl}#profilepage`,
+      url: homeUrl,
+      name: 'Pavankumar Suresh | Data Engineer | Databricks Certified | Seattle',
+      isPartOf: { '@id': website(site)['@id'] },
+      inLanguage: 'en',
+      mainEntity: person(site),
+    },
+  ],
+};
 
 const posts = (await getCollection('blog'))
   .filter(post => !post.data.draft || import.meta.env.DEV)
@@ -12,10 +31,12 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 ---
 
 <Layout
-  title="Pavankumar Suresh"
-  description="Data Engineer and MSDS student at UW Seattle. I build open-source connectors for graph databases and write about DuckDB, Apache Hudi, and open table formats."
+  title="Pavankumar Suresh | Data Engineer | Databricks Certified | Seattle"
+  description="Databricks Certified Data Engineer in Seattle building AWS and Azure pipelines with Spark, Databricks and Apache Iceberg. MS Data Science, University of Washington."
+  jsonLd={jsonLd}
 >
 
+  <main>
   <div class="hero-wrapper">
     <div class="grid"></div>
     <div class="grid-vignette"></div>
@@ -27,7 +48,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
         <a href="#projects" class="nl"><kbd>[p]</kbd>Projects</a>
         <a href="/blog"     class="nl"><kbd>[b]</kbd>Blog</a>
       </div>
-      <a href="https://drive.google.com/file/d/1qnraLiyIvTNtU74eRB_q-2gpoL9pO3t0/view?usp=sharing" class="nav-cta" target="_blank" rel="noopener">Resume &rarr;</a>
+      <a href={RESUME_PDF} class="nav-cta" target="_blank" rel="noopener">Resume &rarr;</a>
     </nav>
 
     <section class="hero">
@@ -44,7 +65,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
           </div>
 
           <p class="hero-bio">
-            Advocating for Open source | MS Data Science @ University of Washington, Seattle
+            Databricks Certified Data Engineer Professional | MS Data Science @ University of Washington, Seattle | Advocating for Open source
           </p>
 
           <div class="btns">
@@ -78,7 +99,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
                 </svg>
                 <span class="placeholder-text">&lt;pk /&gt;</span>
               </div>
-              <img src="/pavan.png" alt="Pavankumar Suresh" class="hero-photo" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';" />
+              <img src="/pavan.webp" alt="Pavankumar Suresh" class="hero-photo" width="580" height="700" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';" />
             </div>
           </div>
         </div>
@@ -88,21 +109,21 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 
   <!-- PHILOSOPHY -->
   <section class="sec">
-    <div class="sec-label">* Engineering Philosophy</div>
+    <h2 class="sec-label">* Engineering Philosophy</h2>
     <div class="philosophy-grid">
       <div class="phil-card">
         <div class="phil-num">01 / SIMPLICITY</div>
-        <h4 class="phil-title">Simple Beats Clever</h4>
+        <h3 class="phil-title">Simple Beats Clever</h3>
         <p class="phil-desc">Clean schemas and robust, vectorized pipelines beat complex, fragile architectures every single time. Good design is quiet and highly maintainable.</p>
       </div>
       <div class="phil-card">
         <div class="phil-num">02 / STANDARD</div>
-        <h4 class="phil-title">Open Standards Only</h4>
+        <h3 class="phil-title">Open Standards Only</h3>
         <p class="phil-desc">Deep focus on open formats like Parquet, Arrow, and Hudi. Your data belongs to your engineering stack, completely free from proprietary vendor locks.</p>
       </div>
       <div class="phil-card">
         <div class="phil-num">03 / USER-CENTRIC</div>
-        <h4 class="phil-title">Customer First</h4>
+        <h3 class="phil-title">Customer First</h3>
         <p class="phil-desc">Engineering starts with understanding the user's requirements. We reverse-engineer our solutions directly from core user needs to build platforms that actually solve real problems.</p>
       </div>
     </div>
@@ -110,25 +131,25 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 
   <!-- WORK -->
   <section id="work" class="sec">
-    <div class="sec-label">* Work Experience</div>
+    <h2 class="sec-label">* Work Experience</h2>
 
     <div class="work-list">
 
       <div class="work-item">
         <div class="work-header">
           <a href="https://www.washington.edu/" target="_blank" rel="noopener" class="work-logo">
-            <img src="https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128" alt="UW" />
+            <img src="https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128" width="40" height="40" loading="lazy" decoding="async" alt="UW" />
           </a>
           <h3 class="work-company">University of Washington</h3>
         </div>
-        <p class="work-role-line">Research Assistant, Health Sciences &middot; Jan 2026 - Present &middot; Seattle, WA</p>
-        <p class="work-desc">Building an end-to-end air quality data pipeline ingesting data from 5 heterogeneous instruments into a unified DuckDB + Parquet schema, enabling researchers to run statistical analyses without manual data wrangling. Designing a standardized ingestion layer that harmonizes multi-format sensor data with automated parsing, schema validation, and cloud storage on AWS S3.</p>
+        <p class="work-role-line">Research Data Engineer, Austin Lab &middot; Mar 2026 - Present &middot; Seattle, WA</p>
+        <p class="work-desc">Engineered an AWS ELT pipeline using S3, Lambda and EventBridge, processing 1.3M+ records across 5 air-quality instruments with SQLite offline buffering, checkpointed retries, schema normalization and deduplication. Built the serving and governance layer (API Gateway, Cognito, DynamoDB, CloudWatch): a researcher API for time-series aggregates and exports, MFA with role-based access, and per-instrument freshness alerting.</p>
       </div>
 
       <div class="work-item">
         <div class="work-header">
           <a href="https://www.washington.edu/" target="_blank" rel="noopener" class="work-logo">
-            <img src="https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128" alt="UW" />
+            <img src="https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128" width="40" height="40" loading="lazy" decoding="async" alt="UW" />
           </a>
           <h3 class="work-company">University of Washington</h3>
         </div>
@@ -138,8 +159,19 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 
       <div class="work-item">
         <div class="work-header">
+          <a href="https://www.puppygraph.com/" target="_blank" rel="noopener" class="work-logo">
+            <img src="https://ui-avatars.com/api/?name=PG&background=18181b&color=fff&bold=true&size=128" width="40" height="40" loading="lazy" decoding="async" alt="PuppyGraph" />
+          </a>
+          <h3 class="work-company">PuppyGraph</h3>
+        </div>
+        <p class="work-role-line">Solutions Architect Intern &middot; Jun 2026 - Sep 2026 &middot; Seattle, WA</p>
+        <p class="work-desc">Built an ontology-backed Apache Iceberg demo for AI agents using PuppyGraph and AWS Glue, and co-presented the architecture with AWS at the NYC Apache Iceberg Meetup (Aug 2026). Built MCP-based integrations connecting Claude to PuppyGraph, so AI agents can discover graph schemas, invoke query tools, and analyze relationships through natural-language interactions.</p>
+      </div>
+
+      <div class="work-item">
+        <div class="work-header">
           <a href="https://www.kimberly-clark.com/" target="_blank" rel="noopener" class="work-logo">
-            <img src="https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128" alt="KC" />
+            <img src="https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128" width="40" height="40" loading="lazy" decoding="async" alt="KC" />
           </a>
           <h3 class="work-company">Kimberly-Clark</h3>
         </div>
@@ -150,7 +182,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
       <div class="work-item">
         <div class="work-header">
           <a href="https://www.kimberly-clark.com/" target="_blank" rel="noopener" class="work-logo">
-            <img src="https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128" alt="KC" />
+            <img src="https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128" width="40" height="40" loading="lazy" decoding="async" alt="KC" />
           </a>
           <h3 class="work-company">Kimberly-Clark</h3>
         </div>
@@ -161,7 +193,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
       <div class="work-item">
         <div class="work-header">
           <a href="https://uqo.ca/" target="_blank" rel="noopener" class="work-logo">
-            <img src="https://ui-avatars.com/api/?name=UQO&background=006f51&color=fff&bold=true&size=128" alt="UQO" />
+            <img src="https://ui-avatars.com/api/?name=UQO&background=006f51&color=fff&bold=true&size=128" width="40" height="40" loading="lazy" decoding="async" alt="UQO" />
           </a>
           <h3 class="work-company">Universit&eacute; du Qu&eacute;bec en Outaouais</h3>
         </div>
@@ -174,10 +206,31 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 
   <!-- PROJECTS -->
   <section id="projects" class="sec">
-    <div class="sec-label">* Projects</div>
+    <h2 class="sec-label">* Projects</h2>
     <div class="pgrid">
 
+      <a href="https://github.com/Pavan-249/supplychain-audit-databricks" class="pcard" target="_blank" rel="noopener">
+        <div class="pname">SupplyAgent</div>
+        <div class="pdesc">4-stage Databricks workflow with SQL, Delta Lake and LLMs, using bi-temporal tracking and Delta Time Travel for reproducible audits and point-in-time reconstruction.</div>
+        <div class="ptags">
+          <span class="pt">Databricks</span>
+          <span class="pt">Delta Lake</span>
+          <span class="pt">LLMs</span>
+        </div>
+      </a>
+
       <a href="https://github.com/Pavan-249" class="pcard" target="_blank" rel="noopener">
+        <div class="pname">Seattle Smoke Watch</div>
+        <div class="pdesc">GCP streaming lakehouse for PurpleAir and EPA AirNow data using Pub/Sub, Flink, Apache Iceberg and BigQuery, with event-time processing, deduplication and Airflow backfills for late sensor readings.</div>
+        <div class="ptags">
+          <span class="pt">GCP</span>
+          <span class="pt">Flink</span>
+          <span class="pt">Iceberg</span>
+          <span class="pt">BigQuery</span>
+        </div>
+      </a>
+
+      <a href="/blog/lancedb-puppygraph-connector" class="pcard">
         <div class="pname">LanceDB x PuppyGraph</div>
         <div class="pdesc">Postgres-wire proxy so PuppyGraph can query LanceDB tables over JDBC. Key fix: LEFT JOIN rewrite in the DuckDB session layer to handle PuppyGraph's getColumns query.</div>
         <div class="ptags">
@@ -207,7 +260,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
         </div>
       </a>
 
-      <a href="https://github.com/Pavan-249" class="pcard" target="_blank" rel="noopener">
+      <a href="https://github.com/Pavan-249/Stabilizing-Business-Metrics-Under-Late-and-Duplicate-Event-Ingestion" class="pcard" target="_blank" rel="noopener">
         <div class="pname">Kafka &amp; Spark Streaming</div>
         <div class="pdesc">Designed a Kafka–Spark streaming pipeline processing 50K+ ticket purchase events for late-arriving data. Integrated dbt layered analytics under a Medallion Architecture on DuckDB to support consistent metrics.</div>
         <div class="ptags">
@@ -234,7 +287,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 
   <!-- WRITING -->
   <section id="writing" class="sec">
-    <div class="sec-label">* Writing</div>
+    <h2 class="sec-label">* Writing</h2>
     <div class="blog-grid">
       {posts.length > 0
         ? posts.map(post => (
@@ -245,7 +298,7 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
               <div class="post-info">
                 <span class="ptitle">{post.data.title}</span>
                 <span class="pdate">
-                  {post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                  {formatDate(post.data.date, { month: 'short', year: 'numeric' })}
                 </span>
               </div>
             </a>
@@ -257,20 +310,32 @@ const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.c
 
   <!-- STACK -->
   <section class="sec">
-    <div class="sec-label">* Tech Stack</div>
+    <h2 class="sec-label">* Tech Stack</h2>
     <div class="stack-wrap">
-      {['python', 'sql', 'duckdb', 'apache hudi', 'lancedb', 'apache spark', 'pyspark', 
-        'databricks', 'kafka', 'airflow', 'azure data factory', 'dbt', 'azure', 'aws', 
+      {['python', 'sql', 'duckdb', 'apache hudi', 'apache iceberg', 'delta lake', 'lancedb', 'apache spark', 'pyspark',
+        'databricks', 'kafka', 'airflow', 'azure data factory', 'dbt', 'azure', 'aws', 'gcp',
         'snowflake', 'pandas', 'numpy', 'power bi', 'tableau'].map(s => (
         <span class="sk">{s}</span>
       ))}
     </div>
   </section>
 
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="sec">
+    <h2 class="sec-label">* Certifications</h2>
+    <div class="stack-wrap">
+      {['Databricks Certified Data Engineer Professional', 'AWS Certified Cloud Practitioner', 'Microsoft Azure Fundamentals'].map(c => (
+        <span class="sk">{c}</span>
+      ))}
+    </div>
+  </section>
+  </main>
+
   <!-- FOOTER -->
   <footer class="foot">
     <span class="foot-left">Pavankumar Suresh</span>
     <div class="socials">
+      <a href="/resume">Resume</a>
       <a href="https://github.com/Pavan-249"               target="_blank" rel="noopener">GitHub</a>
       <a href="https://linkedin.com/in/pavankumar-suresh"   target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:pavands@uw.edu">Email</a>

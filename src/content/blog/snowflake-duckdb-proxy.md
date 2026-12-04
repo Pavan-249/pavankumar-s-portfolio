@@ -1,5 +1,6 @@
 ---
 title: "I Built a Snowflake Query Savings Estimator (Inspired by Greybeam)"
+seoTitle: "Snowflake Query Savings Estimator: What Can Run on DuckDB"
 date: 2026-05-08
 description: "An AST-based classifier that analyses your Snowflake query history and tells you what percentage could run on DuckDB instead. How I built it, what the routing logic looks like, and what 54% actually means."
 tags: ["DuckDB", "Snowflake", "data-engineering", "open-source"]

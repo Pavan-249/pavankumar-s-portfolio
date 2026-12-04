@@ -1,5 +1,6 @@
 ---
 title: "One Row Changed in Hudi. The Vector Index Resynced Itself."
+seoTitle: "Keeping a LanceDB Vector Index in Sync With Apache Hudi"
 date: 2026-06-02
 description: "A working POC that keeps a LanceDB vector index in sync with a mutable Apache Hudi table using incremental queries. No full rebuilds, no full table scans."
 tags: ["Apache Hudi", "LanceDB", "vector-search", "data-engineering", "CDC"]
