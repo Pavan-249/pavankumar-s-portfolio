@@ -339,10 +339,11 @@ body {
   transform: scale(1.05);
 }
 
+/* Hidden by default; the img's onerror handler shows it if the photo fails to load. */
 .hero-photo-placeholder {
   position: absolute;
   inset: 0;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -1179,7 +1180,8 @@ html[data-theme="light"] .prose pre code span { color: var(--shiki-light, var(--
   .nav { padding: 12px 20px; }
   .nav-links { display: none; }
   .hero { padding: 52px 20px 40px; }
-  .hero-h1 { font-size: 42px; letter-spacing: -1.8px; }
+  /* Scales down on narrow phones so "& Researcher." fits down to 320px; 42px from ~450px up, as before. */
+  .hero-h1 { font-size: clamp(28px, 9.4vw, 42px); letter-spacing: -0.043em; }
   .sec  { padding: 24px 20px; }
   .foot { padding: 16px 20px; flex-direction: column; gap: 12px; text-align: center; }
   .pgrid { grid-template-columns: 1fr; }
