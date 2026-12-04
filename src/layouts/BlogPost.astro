@@ -1,0 +1,192 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  date: Date;
+  description: string;
+  tags?: string[];
+}
+
+const { title, date, description, tags } = Astro.props;
+const formatted = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Layout title={`${title} | Pavankumar Suresh`} description={description} themeScope="blog" defaultTheme="dark">
+
+  <nav class="nav" style="position:sticky;top:0;z-index:100">
+    <a href="/" class="logo">pk<em>.</em></a>
+    <div class="nav-links">
+      <a href="/#work"     class="nl"><kbd>[w]</kbd>work</a>
+      <a href="/#projects" class="nl"><kbd>[p]</kbd>projects</a>
+      <a href="/blog"      class="nl active"><kbd>[b]</kbd>blog</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-toggle-icon theme-toggle-sun"></span>
+          <span class="theme-toggle-icon theme-toggle-moon"></span>
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="sr-only" data-theme-toggle-text>dark</span>
+      </button>
+      <a href="/resume.pdf" class="nav-cta" target="_blank" rel="noopener">resume →</a>
+    </div>
+  </nav>
+
+  <div class="post-layout">
+
+    <aside class="toc" id="toc-sidebar">
+      <div class="toc-inner">
+        <span class="toc-label">On this page</span>
+        <nav class="toc-nav" id="toc-nav">
+          <!-- populated by script -->
+        </nav>
+      </div>
+    </aside>
+
+    <article class="post-wrapper">
+      <a href="/blog" class="back-link">← all posts</a>
+
+      <h1 class="post-title">{title}</h1>
+
+      <div class="post-meta">
+        <span class="post-date">{formatted}</span>
+        {tags && tags.length > 0 && (
+          <div class="post-tags">
+            {tags.map(t => <span class="tag">{t}</span>)}
+          </div>
+        )}
+      </div>
+
+      <div class="prose">
+        <slot />
+      </div>
+    </article>
+
+  </div>
+
+</Layout>
+
+<script>
+  // Build ToC from h2 headings in the prose
+  const prose = document.querySelector('.prose');
+  const tocNav = document.getElementById('toc-nav');
+  if (prose && tocNav) {
+    const headings = prose.querySelectorAll('h2');
+    headings.forEach((h, i) => {
+      // ensure each heading has an id
+      if (!h.id) {
+        h.id = h.textContent
+          ?.toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-')
+          .trim() || `section-${i}`;
+      }
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.className = 'toc-link';
+      a.textContent = h.textContent || '';
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        h.scrollIntoView({ behavior: 'smooth' });
+      });
+      tocNav.appendChild(a);
+    });
+
+    // Scroll-spy: highlight the current section
+    const links = tocNav.querySelectorAll('.toc-link');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((l) => l.classList.remove('active'));
+            const active = tocNav.querySelector(`a[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-80px 0px -60% 0px', threshold: 0 }
+    );
+
+    headings.forEach((h) => observer.observe(h));
+  }
+</script>
+
+<script>
+  const mermaidBlocks = Array.from(document.querySelectorAll('.prose pre > code'))
+    .filter((block) => {
+      const text = block.textContent?.trimStart() || '';
+      return /^(flowchart|graph|sequenceDiagram|stateDiagram|erDiagram|classDiagram|journey|gantt|pie)\b/.test(text);
+    });
+
+  if (mermaidBlocks.length > 0) {
+    const renderMermaid = async () => {
+      try {
+        const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+
+        const currentTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: currentTheme === 'light' ? 'base' : 'dark',
+          securityLevel: 'strict',
+          themeVariables: currentTheme === 'light'
+            ? {
+                background: '#fbfaf7',
+                mainBkg: '#ffffff',
+                secondBkg: '#f3f4f6',
+                primaryColor: '#ffffff',
+                primaryTextColor: '#1f2937',
+                primaryBorderColor: '#cfd6df',
+                lineColor: '#667085',
+                textColor: '#1f2937',
+                fontFamily: 'Inter, system-ui, sans-serif',
+                clusterBkg: '#f8fafc',
+                clusterBorder: '#cfd6df',
+                edgeLabelBackground: '#fbfaf7',
+              }
+            : {
+                background: '#101216',
+                mainBkg: '#161a20',
+                secondBkg: '#111827',
+                primaryColor: '#161a20',
+                primaryTextColor: '#f5f1ea',
+                primaryBorderColor: '#3f4652',
+                lineColor: '#9aa4b2',
+                textColor: '#f5f1ea',
+                fontFamily: 'Inter, system-ui, sans-serif',
+                clusterBkg: '#0f1318',
+                clusterBorder: '#303741',
+                edgeLabelBackground: '#101216',
+              },
+        });
+
+        mermaidBlocks.forEach((block, index) => {
+          const pre = block.parentElement;
+          if (!pre) return;
+
+          const figure = document.createElement('figure');
+          figure.className = 'mermaid-figure';
+
+          const diagram = document.createElement('div');
+          diagram.className = 'mermaid';
+          diagram.id = `mermaid-diagram-${index}`;
+          diagram.textContent = block.textContent || '';
+
+          figure.appendChild(diagram);
+          pre.replaceWith(figure);
+        });
+
+        await mermaid.run({
+          nodes: document.querySelectorAll('.mermaid'),
+        });
+      } catch (error) {
+        console.error('Mermaid render failed', error);
+      }
+    };
+
+    renderMermaid();
+  }
+</script>

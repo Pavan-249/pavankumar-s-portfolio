@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  themeScope?: 'site' | 'blog';
+  defaultTheme?: 'dark' | 'light';
+}
+const {
+  title,
+  description = 'Data Engineer and MSDS student at UW Seattle. Building open-source tools at the intersection of data engineering and AI.',
+  themeScope = 'site',
+  defaultTheme = 'dark',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme={defaultTheme} data-theme-scope={themeScope}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        if (root.dataset.themeScope !== 'blog') return;
+
+        try {
+          const savedTheme = localStorage.getItem('pk-blog-theme');
+          const theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'dark';
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        } catch {
+          root.dataset.theme = 'dark';
+          root.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        if (root.dataset.themeScope !== 'blog') return;
+
+        const buttons = Array.from(document.querySelectorAll('[data-theme-toggle]'));
+        if (buttons.length === 0) return;
+
+        const readTheme = () => {
+          const theme = root.dataset.theme;
+          return theme === 'dark' || theme === 'light' ? theme : 'dark';
+        };
+
+        const applyTheme = (theme, persist = true) => {
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+
+          if (persist) {
+            try {
+              localStorage.setItem('pk-blog-theme', theme);
+            } catch {
+              // Ignore storage failures. The toggle should still work for the current page.
+            }
+          }
+
+          buttons.forEach((button) => {
+            const nextTheme = theme === 'light' ? 'dark' : 'light';
+            const text = button.querySelector('[data-theme-toggle-text]');
+
+            button.setAttribute('aria-pressed', String(theme === 'dark'));
+            button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+            button.dataset.activeTheme = theme;
+            if (text) text.textContent = nextTheme;
+          });
+        };
+
+        applyTheme(readTheme(), false);
+
+        buttons.forEach((button) => {
+          button.addEventListener('click', () => {
+            applyTheme(readTheme() === 'light' ? 'dark' : 'light');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

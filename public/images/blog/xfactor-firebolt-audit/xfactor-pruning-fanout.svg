@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img">
+  <defs><marker id="arrow-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FBFAF7" /></marker>
+<marker id="arrow-panel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFFFFF" /></marker>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2937" /></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667085" /></marker>
+<marker id="arrow-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C9C3B8" /></marker>
+<marker id="arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1F3F0" /></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#6D28D9" /></marker>
+<marker id="arrow-purple_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1EAFE" /></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#047857" /></marker>
+<marker id="arrow-green_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#E7F5EE" /></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#BE123C" /></marker>
+<marker id="arrow-red_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FDECEF" /></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309" /></marker>
+<marker id="arrow-amber_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFF4D8" /></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1D4ED8" /></marker>
+<marker id="arrow-blue_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EAF1FF" /></marker></defs>
+  <rect x="1.5" y="1.5" width="1117" height="757" rx="24" fill="#FBFAF7" stroke="#C9C3B8" stroke-width="3" />
+  <text x="56" y="66" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="38" font-weight="760" fill="#1F2937">Files selected by Firebolt</text>
+  <text x="56" y="104" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="560" fill="#667085">The March predicate is the same. File selection changes because the file bounds change.</text>
+  <text x="270" y="162" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="28" font-weight="760" fill="#047857">Month layout</text>
+  <text x="850" y="162" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="28" font-weight="760" fill="#BE123C">Mixed layout</text>
+  <rect x="118" y="206" width="304" height="38" rx="12" fill="#F1F3F0" stroke="#C9C3B8" stroke-width="2" />
+  <text x="270" y="233" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#667085">file 1  skipped</text>
+  <rect x="118" y="264" width="304" height="38" rx="12" fill="#F1F3F0" stroke="#C9C3B8" stroke-width="2" />
+  <text x="270" y="291" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#667085">file 2  skipped</text>
+  <rect x="118" y="322" width="304" height="38" rx="12" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="270" y="349" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#047857">file 3  selected</text>
+  <rect x="118" y="380" width="304" height="38" rx="12" fill="#F1F3F0" stroke="#C9C3B8" stroke-width="2" />
+  <text x="270" y="407" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#667085">file 4  skipped</text>
+  <rect x="698" y="206" width="304" height="38" rx="12" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="850" y="233" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#BE123C">file 1  selected</text>
+  <rect x="698" y="264" width="304" height="38" rx="12" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="850" y="291" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#BE123C">file 2  selected</text>
+  <rect x="698" y="322" width="304" height="38" rx="12" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="850" y="349" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#BE123C">file 3  selected</text>
+  <rect x="698" y="380" width="304" height="38" rx="12" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="850" y="407" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="720" fill="#BE123C">file 4  selected</text>
+  <rect x="98" y="500" width="344" height="138" rx="18" fill="#FFFFFF" stroke="#047857" stroke-width="2" />
+  <text x="120" y="536" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="24" font-weight="720" fill="#047857">Profile fields</text>
+  <text x="120" y="568" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">files selected: 1 of 4</text>
+  <text x="120" y="592" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">rows scanned: 3,403,619</text>
+  <text x="120" y="616" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">returned: 3,403,619</text>
+  <rect x="678" y="500" width="344" height="138" rx="18" fill="#FFFFFF" stroke="#BE123C" stroke-width="2" />
+  <text x="700" y="536" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="24" font-weight="720" fill="#BE123C">Profile fields</text>
+  <text x="700" y="568" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">files selected: 4 of 4</text>
+  <text x="700" y="592" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">rows scanned: 9,384,433</text>
+  <text x="700" y="616" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">returned: 3,403,619</text>
+  <rect x="56" y="688" width="1008" height="42" rx="21" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="1.5" />
+  <text x="560.0" y="716" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="560" fill="#667085">The final count is the same in both cases: 3,403,619 rows.</text>
+</svg>

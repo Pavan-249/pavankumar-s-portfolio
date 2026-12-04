@@ -1,0 +1,327 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter(post => !post.data.draft || import.meta.env.DEV)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 4);
+
+// Helper to generate a distinct hue based on a string (for blog thumbnails)
+const getHue = (str: string) => str.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0) % 360;
+---
+
+<Layout
+  title="Pavankumar Suresh"
+  description="Data Engineer and MSDS student at UW Seattle. I build open-source connectors for graph databases and write about DuckDB, Apache Hudi, and open table formats."
+>
+
+  <div class="hero-wrapper">
+    <div class="grid"></div>
+    <div class="grid-vignette"></div>
+
+    <nav class="nav">
+      <a href="/" class="logo">pk<em>.</em></a>
+      <div class="nav-links">
+        <a href="#work"     class="nl"><kbd>[w]</kbd>Work Experience</a>
+        <a href="#projects" class="nl"><kbd>[p]</kbd>Projects</a>
+        <a href="/blog"     class="nl"><kbd>[b]</kbd>Blog</a>
+      </div>
+      <a href="https://drive.google.com/file/d/1qnraLiyIvTNtU74eRB_q-2gpoL9pO3t0/view?usp=sharing" class="nav-cta" target="_blank" rel="noopener">Resume &rarr;</a>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-split">
+        <div class="hero-left">
+          <h1 class="hero-h1">
+            Data Engineer<br />
+            &amp; <span>Researcher.</span>
+          </h1>
+
+          <div class="h-type-row">
+            <span class="h-type-label">currently:</span>
+            <span id="typeout" class="h-type-text"></span><span class="cursor"></span>
+          </div>
+
+          <p class="hero-bio">
+            Advocating for Open source | MS Data Science @ University of Washington, Seattle
+          </p>
+
+          <div class="btns">
+            <a href="#projects" class="btn-p">View Projects</a>
+            <a href="/blog" class="btn-s">Read Blog</a>
+            <a href="mailto:pavands@uw.edu" class="btn-s">Email Me</a>
+            <a href="https://www.linkedin.com/in/pavankumar-suresh/" target="_blank" rel="noopener" class="btn-s">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-photo-wrap">
+            <div class="hero-photo-inner">
+              <div class="hero-photo-placeholder">
+                <svg class="placeholder-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="42" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4" />
+                  <circle cx="50" cy="50" r="28" stroke="var(--accent)" stroke-width="0.5" opacity="0.3" />
+                  <circle cx="50" cy="20" r="4" fill="var(--accent)" />
+                  <circle cx="26" cy="60" r="5" fill="var(--text)" opacity="0.8" />
+                  <circle cx="74" cy="60" r="3.5" fill="var(--text-dim)" />
+                  <line x1="50" y1="20" x2="26" y2="60" stroke="var(--accent)" stroke-width="1" opacity="0.5" />
+                  <line x1="50" y1="20" x2="74" y2="60" stroke="var(--border)" stroke-width="1" />
+                  <line x1="26" y1="60" x2="74" y2="60" stroke="var(--border)" stroke-dasharray="2 2" />
+                  <circle cx="50" cy="42" r="10" fill="url(#core-grad)" />
+                  <defs>
+                    <radialGradient id="core-grad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="var(--accent)" />
+                      <stop offset="100%" stop-color="transparent" />
+                    </radialGradient>
+                  </defs>
+                </svg>
+                <span class="placeholder-text">&lt;pk /&gt;</span>
+              </div>
+              <img src="/pavan.png" alt="Pavankumar Suresh" class="hero-photo" onerror="this.style.display='none'; this.previousElementSibling.style.display='flex';" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PHILOSOPHY -->
+  <section class="sec">
+    <div class="sec-label">* Engineering Philosophy</div>
+    <div class="philosophy-grid">
+      <div class="phil-card">
+        <div class="phil-num">01 / SIMPLICITY</div>
+        <h4 class="phil-title">Simple Beats Clever</h4>
+        <p class="phil-desc">Clean schemas and robust, vectorized pipelines beat complex, fragile architectures every single time. Good design is quiet and highly maintainable.</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">02 / STANDARD</div>
+        <h4 class="phil-title">Open Standards Only</h4>
+        <p class="phil-desc">Deep focus on open formats like Parquet, Arrow, and Hudi. Your data belongs to your engineering stack, completely free from proprietary vendor locks.</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">03 / USER-CENTRIC</div>
+        <h4 class="phil-title">Customer First</h4>
+        <p class="phil-desc">Engineering starts with understanding the user's requirements. We reverse-engineer our solutions directly from core user needs to build platforms that actually solve real problems.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="sec">
+    <div class="sec-label">* Work Experience</div>
+
+    <div class="work-list">
+
+      <div class="work-item">
+        <div class="work-header">
+          <a href="https://www.washington.edu/" target="_blank" rel="noopener" class="work-logo">
+            <img src="https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128" alt="UW" />
+          </a>
+          <h3 class="work-company">University of Washington</h3>
+        </div>
+        <p class="work-role-line">Research Assistant, Health Sciences &middot; Jan 2026 - Present &middot; Seattle, WA</p>
+        <p class="work-desc">Building an end-to-end air quality data pipeline ingesting data from 5 heterogeneous instruments into a unified DuckDB + Parquet schema, enabling researchers to run statistical analyses without manual data wrangling. Designing a standardized ingestion layer that harmonizes multi-format sensor data with automated parsing, schema validation, and cloud storage on AWS S3.</p>
+      </div>
+
+      <div class="work-item">
+        <div class="work-header">
+          <a href="https://www.washington.edu/" target="_blank" rel="noopener" class="work-logo">
+            <img src="https://ui-avatars.com/api/?name=UW&background=4b2e83&color=fff&bold=true&size=128" alt="UW" />
+          </a>
+          <h3 class="work-company">University of Washington</h3>
+        </div>
+        <p class="work-role-line">Student Researcher, Bioengineering &middot; Mar 2026 - Present &middot; Seattle, WA</p>
+        <p class="work-desc">Contributing to AutoRELATE, a multimodal LLM research project evaluating AI-based clinical communication assessment. Focused on annotation pipelines and model evaluation workflows, investigating multimodal inputs to enhance model performance for equitable, scalable clinician training tools.</p>
+      </div>
+
+      <div class="work-item">
+        <div class="work-header">
+          <a href="https://www.kimberly-clark.com/" target="_blank" rel="noopener" class="work-logo">
+            <img src="https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128" alt="KC" />
+          </a>
+          <h3 class="work-company">Kimberly-Clark</h3>
+        </div>
+        <p class="work-role-line">Data Engineer &middot; Aug 2023 - Aug 2025 &middot; Bengaluru, India</p>
+        <p class="work-desc">Architected a cloud-native automated pricing engine for 30+ Huggies SKUs on Amazon India using Azure Data Factory, Databricks, and Data Lakes, contributing to a 2.14% revenue increase. Engineered Power BI reporting across 6 APAC markets reducing manual requests by 80%. Optimized master data pipelines for a 56% runtime decrease and led a production storage migration to Azure Blob Storage with zero downtime across 20+ Databricks notebooks.</p>
+      </div>
+
+      <div class="work-item">
+        <div class="work-header">
+          <a href="https://www.kimberly-clark.com/" target="_blank" rel="noopener" class="work-logo">
+            <img src="https://ui-avatars.com/api/?name=KC&background=00205b&color=fff&bold=true&size=128" alt="KC" />
+          </a>
+          <h3 class="work-company">Kimberly-Clark</h3>
+        </div>
+        <p class="work-role-line">Data Engineering Intern &middot; Jan 2023 - Jul 2023 &middot; Bengaluru, India</p>
+        <p class="work-desc">Developed anomaly detection models in PySpark for scalable log processing and built Power BI dashboards that identified 50+ security findings in 3 months. Analyzed 200+ phishing emails to design organization-wide training programs and built MLflow-based monitoring pipelines for real-time alerts on data and prediction drift.</p>
+      </div>
+
+      <div class="work-item">
+        <div class="work-header">
+          <a href="https://uqo.ca/" target="_blank" rel="noopener" class="work-logo">
+            <img src="https://ui-avatars.com/api/?name=UQO&background=006f51&color=fff&bold=true&size=128" alt="UQO" />
+          </a>
+          <h3 class="work-company">Universit&eacute; du Qu&eacute;bec en Outaouais</h3>
+        </div>
+        <p class="work-role-line">Student Researcher, MITACS Globalink &middot; May 2022 - Aug 2022 &middot; Gatineau, Canada</p>
+        <p class="work-desc">Awarded MITACS Globalink Research Scholarship to develop a thermal imaging dataset for sports injury diagnosis. Collected and processed 20,000+ thermal images across 4 anatomical regions to support deep learning segmentation models.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="sec">
+    <div class="sec-label">* Projects</div>
+    <div class="pgrid">
+
+      <a href="https://github.com/Pavan-249" class="pcard" target="_blank" rel="noopener">
+        <div class="pname">LanceDB x PuppyGraph</div>
+        <div class="pdesc">Postgres-wire proxy so PuppyGraph can query LanceDB tables over JDBC. Key fix: LEFT JOIN rewrite in the DuckDB session layer to handle PuppyGraph's getColumns query.</div>
+        <div class="ptags">
+          <span class="pt">DuckDB</span>
+          <span class="pt">LanceDB</span>
+          <span class="pt">PuppyGraph</span>
+        </div>
+      </a>
+
+      <a href="https://youtu.be/69nTjw2BNJY?si=cy0SQRr2TcVhfQXU&t=949" class="pcard" target="_blank" rel="noopener">
+        <div class="pname">FHIR to Parquet</div>
+        <div class="pdesc">Transformed 51GB of Synthea FHIR JSON to Parquet. Query speedup of 39x. Presented at a Seattle data meetup to Databricks and Uber staff engineers.</div>
+        <div class="ptags">
+          <span class="pt">FHIR</span>
+          <span class="pt">Parquet</span>
+          <span class="pt">DuckDB</span>
+        </div>
+      </a>
+
+      <a href="/blog/clickhouse-vs-duckdb" class="pcard">
+        <div class="pname">ClickHouse vs DuckDB</div>
+        <div class="pdesc">High-fidelity clinical analytics benchmark comparing DuckDB and ClickHouse performance on 14.8M patient observations.</div>
+        <div class="ptags">
+          <span class="pt">ClickHouse</span>
+          <span class="pt">DuckDB</span>
+          <span class="pt">Benchmarks</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/Pavan-249" class="pcard" target="_blank" rel="noopener">
+        <div class="pname">Kafka &amp; Spark Streaming</div>
+        <div class="pdesc">Designed a Kafka–Spark streaming pipeline processing 50K+ ticket purchase events for late-arriving data. Integrated dbt layered analytics under a Medallion Architecture on DuckDB to support consistent metrics.</div>
+        <div class="ptags">
+          <span class="pt">Kafka</span>
+          <span class="pt">Spark</span>
+          <span class="pt">dbt</span>
+          <span class="pt">DuckDB</span>
+        </div>
+      </a>
+
+      <a href="https://ieeexplore.ieee.org/document/10307924" class="pcard" target="_blank" rel="noopener">
+        <div class="pname">Privacy-Preserving PII Label Detection Using Machine Learning</div>
+        <div class="pdesc">Built an ML classifier (TF-IDF, SMOTE, Random Forest) reaching 96.6% accuracy on a 70K-record synthetic dataset, outperforming the Sherlock baseline. Published in IEEE ICCCNT 2023.</div>
+        <div class="ptags">
+          <span class="pt">IEEE</span>
+          <span class="pt">Machine Learning</span>
+          <span class="pt">Data Privacy</span>
+          <span class="pt">Research</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing" class="sec">
+    <div class="sec-label">* Writing</div>
+    <div class="blog-grid">
+      {posts.length > 0
+        ? posts.map(post => (
+            <a href={`/blog/${post.slug}`} class="post-card">
+              <div class="post-thumb" style={`--hue: ${getHue(post.data.title)};`}>
+                <span class="thumb-icon">✧</span>
+              </div>
+              <div class="post-info">
+                <span class="ptitle">{post.data.title}</span>
+                <span class="pdate">
+                  {post.data.date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
+                </span>
+              </div>
+            </a>
+          ))
+        : <p style="color:var(--text-dim); font-size:14px;">Posts coming soon...</p>
+      }
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section class="sec">
+    <div class="sec-label">* Tech Stack</div>
+    <div class="stack-wrap">
+      {['python', 'sql', 'duckdb', 'apache hudi', 'lancedb', 'apache spark', 'pyspark', 
+        'databricks', 'kafka', 'airflow', 'azure data factory', 'dbt', 'azure', 'aws', 
+        'snowflake', 'pandas', 'numpy', 'power bi', 'tableau'].map(s => (
+        <span class="sk">{s}</span>
+      ))}
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <span class="foot-left">Pavankumar Suresh</span>
+    <div class="socials">
+      <a href="https://github.com/Pavan-249"               target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/pavankumar-suresh"   target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:pavands@uw.edu">Email</a>
+    </div>
+  </footer>
+
+</Layout>
+
+<script>
+  // --- Typewriter ---
+  const phrases = [
+    'Apache Hudi',
+    'Clinical LLMs',
+    'Data Infrastructure',
+    'Open Table Formats',
+    'DuckDB',
+  ];
+  let pi = 0, ci = 0, del = false;
+  const el = document.getElementById('typeout');
+  function tick() {
+    if (!el) return;
+    const w = phrases[pi];
+    if (!del) {
+      el.textContent = w.slice(0, ci + 1);
+      ci++;
+      if (ci === w.length) { del = true; setTimeout(tick, 1600); return; }
+    } else {
+      el.textContent = w.slice(0, ci - 1);
+      ci--;
+      if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; setTimeout(tick, 380); return; }
+    }
+    setTimeout(tick, del ? 42 : 68);
+  }
+  setTimeout(tick, 900);
+
+  // --- Scroll-triggered section animations ---
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+    { threshold: 0.08 }
+  );
+  document.querySelectorAll('.sec').forEach(s => observer.observe(s));
+
+  // --- Keyboard shortcuts ---
+  document.addEventListener('keydown', e => {
+    if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key.toLowerCase()) {
+      case 'h': window.scrollTo({ top: 0, behavior: 'smooth' }); break;
+      case 'w': document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' }); break;
+      case 'p': document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); break;
+      case 'b': window.location.href = '/blog'; break;
+    }
+  });
+</script>

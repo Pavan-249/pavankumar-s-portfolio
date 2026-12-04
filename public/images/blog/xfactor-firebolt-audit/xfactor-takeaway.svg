@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img">
+  <defs><marker id="arrow-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FBFAF7" /></marker>
+<marker id="arrow-panel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFFFFF" /></marker>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2937" /></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667085" /></marker>
+<marker id="arrow-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C9C3B8" /></marker>
+<marker id="arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1F3F0" /></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#6D28D9" /></marker>
+<marker id="arrow-purple_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1EAFE" /></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#047857" /></marker>
+<marker id="arrow-green_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#E7F5EE" /></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#BE123C" /></marker>
+<marker id="arrow-red_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FDECEF" /></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309" /></marker>
+<marker id="arrow-amber_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFF4D8" /></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1D4ED8" /></marker>
+<marker id="arrow-blue_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EAF1FF" /></marker></defs>
+  <rect x="1.5" y="1.5" width="1117" height="597" rx="24" fill="#FBFAF7" stroke="#C9C3B8" stroke-width="3" />
+  <text x="56" y="66" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="38" font-weight="760" fill="#1F2937">Copy-on-write audit takeaway</text>
+  <text x="56" y="104" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="560" fill="#667085">XTable preserved the pruning metadata in this test. The source file layout decided how useful it was.</text>
+  <rect x="78" y="178" width="206" height="86" rx="18" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="100" y="214" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#047857">Clean layout</text>
+  <text x="100" y="246" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">partition by month</text>
+  <path d="M284 221 L322 221" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-green)" />
+  <rect x="322" y="178" width="206" height="86" rx="18" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="344" y="214" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#047857">Narrow bounds</text>
+  <text x="344" y="246" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">one month per file</text>
+  <path d="M528 221 L566 221" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-green)" />
+  <rect x="566" y="178" width="206" height="86" rx="18" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="588" y="214" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#047857">Firebolt skips</text>
+  <text x="588" y="246" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">3 of 4 files</text>
+  <path d="M772 221 L810 221" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-green)" />
+  <rect x="810" y="178" width="206" height="86" rx="18" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="832" y="214" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#047857">Rows scanned</text>
+  <text x="832" y="246" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">3,403,619</text>
+  <rect x="78" y="356" width="206" height="86" rx="18" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="100" y="392" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#BE123C">Mixed layout</text>
+  <text x="100" y="424" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">all months per file</text>
+  <path d="M284 399 L322 399" fill="none" stroke="#BE123C" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-red)" />
+  <rect x="322" y="356" width="206" height="86" rx="18" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="344" y="392" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#BE123C">Wide bounds</text>
+  <text x="344" y="424" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">Jan to Apr</text>
+  <path d="M528 399 L566 399" fill="none" stroke="#BE123C" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-red)" />
+  <rect x="566" y="356" width="206" height="86" rx="18" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="588" y="392" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#BE123C">Firebolt skips</text>
+  <text x="588" y="424" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">0 files</text>
+  <path d="M772 399 L810 399" fill="none" stroke="#BE123C" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-red)" />
+  <rect x="810" y="356" width="206" height="86" rx="18" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="832" y="392" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="23" font-weight="720" fill="#BE123C">Rows scanned</text>
+  <text x="832" y="424" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="20" font-weight="560" fill="#667085">9,384,433</text>
+  <rect x="214" y="292" width="692" height="42" rx="21" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="2" />
+  <text x="560" y="319" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="21" font-weight="560" fill="#1F2937">The translation can preserve the truth. It cannot make a mixed file selective.</text>
+  <rect x="56" y="528" width="1008" height="42" rx="21" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="1.5" />
+  <text x="560.0" y="556" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="560" fill="#667085">For Firebolt READ_ICEBERG, compare files selected against files listed.</text>
+</svg>

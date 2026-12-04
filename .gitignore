@@ -1,0 +1,47 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# astro cache
+.astro/
+
+# environment
+.env
+.env.*
+!.env.example
+
+# vercel
+.vercel/
+
+
+# claude
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+*.swp
+*.swo
+*~
+
+# scratch
+imgs/
+*.zip
+
+# spec docs (not part of the site)
+BLOG_VISUALS_SPEC.md
+
+# excalidraw source files (design scratch)
+**/excalidraw-json/
+**/excalidraw-redraws/
+**/excalidraw-two-screenshots/
+**/excalidraw/
+*.excalidraw
+
+# private resume copy (contains phone number) - never commit
+Pavankumar_S_Resume.pdf
+.Rhistory

@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .filter(post => !post.data.draft || import.meta.env.DEV)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout
+  title="Blog | Pavankumar Suresh"
+  description="Writing about data engineering, DuckDB, Apache Hudi, open table formats, and clinical NLP."
+  themeScope="blog"
+  defaultTheme="dark"
+>
+
+  <nav class="nav">
+    <a href="/" class="logo">pk<em>.</em></a>
+    <div class="nav-links">
+      <a href="/#work"     class="nl"><kbd>[w]</kbd>work</a>
+      <a href="/#projects" class="nl"><kbd>[p]</kbd>projects</a>
+      <a href="/blog"      class="nl active"><kbd>[b]</kbd>blog</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-toggle-track" aria-hidden="true">
+          <span class="theme-toggle-icon theme-toggle-sun"></span>
+          <span class="theme-toggle-icon theme-toggle-moon"></span>
+          <span class="theme-toggle-thumb"></span>
+        </span>
+        <span class="sr-only" data-theme-toggle-text>dark</span>
+      </button>
+      <a href="/resume.pdf" class="nav-cta" target="_blank" rel="noopener">resume →</a>
+    </div>
+  </nav>
+
+  <div class="blog-wrapper">
+    <h1 class="blog-page-title">writing</h1>
+    <p class="blog-page-sub">notes on data engineering, open-source tools, and research</p>
+
+    <div>
+      {posts.map(post => (
+        <a href={`/blog/${post.slug}`} class="blog-list-item">
+          <span class="bli-title">{post.data.title}</span>
+          <div class="bli-right">
+            <span class="bli-date">
+              {post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+</Layout>

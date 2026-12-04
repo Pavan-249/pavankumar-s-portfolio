@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700" role="img">
+  <defs><marker id="arrow-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FBFAF7" /></marker>
+<marker id="arrow-panel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFFFFF" /></marker>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2937" /></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667085" /></marker>
+<marker id="arrow-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C9C3B8" /></marker>
+<marker id="arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1F3F0" /></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#6D28D9" /></marker>
+<marker id="arrow-purple_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1EAFE" /></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#047857" /></marker>
+<marker id="arrow-green_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#E7F5EE" /></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#BE123C" /></marker>
+<marker id="arrow-red_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FDECEF" /></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309" /></marker>
+<marker id="arrow-amber_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFF4D8" /></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1D4ED8" /></marker>
+<marker id="arrow-blue_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EAF1FF" /></marker></defs>
+  <rect x="1.5" y="1.5" width="1117" height="697" rx="24" fill="#FBFAF7" stroke="#C9C3B8" stroke-width="3" />
+  <text x="56" y="66" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="38" font-weight="760" fill="#1F2937">Audit setup</text>
+  <text x="56" y="104" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="560" fill="#667085">One normalised taxi dataset is written three ways and read with the same March predicate.</text>
+  <rect x="316" y="128" width="488" height="108" rx="18" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="2" />
+  <text x="338" y="164" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="26" font-weight="720" fill="#1F2937">NYC Yellow Taxi, Jan to Mar 2023</text>
+  <text x="338" y="196" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="21" font-weight="560" fill="#667085">9,384,433 cleaned rows</text>
+  <text x="338" y="224" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="21" font-weight="560" fill="#667085">3,403,619 rows in March</text>
+  <rect x="48" y="328" width="314" height="122" rx="18" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="2" />
+  <text x="70" y="364" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#1F2937">Native Iceberg</text>
+  <text x="70" y="396" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="560" fill="#667085">partition: pickup_month</text>
+  <text x="70" y="423" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="560" fill="#667085">role: baseline</text>
+  <rect x="403" y="328" width="314" height="122" rx="18" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="425" y="364" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#047857">Hudi COW to XTable</text>
+  <text x="425" y="396" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="19" font-weight="560" fill="#667085">XTable Iceberg view</text>
+  <text x="425" y="421" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="19" font-weight="560" fill="#667085">partition: pickup_month</text>
+  <rect x="758" y="328" width="314" height="122" rx="18" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="780" y="364" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#BE123C">Hudi COW to XTable</text>
+  <text x="780" y="396" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="19" font-weight="560" fill="#667085">XTable Iceberg view</text>
+  <text x="780" y="421" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="19" font-weight="560" fill="#667085">layout_bucket=all</text>
+  <rect x="134" y="286" width="124" height="42" rx="21" fill="#F1F3F0" stroke="#C9C3B8" stroke-width="2" />
+  <text x="196.0" y="314" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="640" fill="#1F2937">baseline</text>
+  <rect x="494" y="286" width="124" height="42" rx="21" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="556.0" y="314" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="640" fill="#047857">the test</text>
+  <rect x="830" y="286" width="212" height="42" rx="21" fill="#FDECEF" stroke="#BE123C" stroke-width="2" />
+  <text x="936.0" y="314" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="640" fill="#BE123C">negative control</text>
+  <rect x="214" y="522" width="300" height="62" rx="18" fill="#FFF4D8" stroke="#B45309" stroke-width="2" />
+  <text x="236" y="558" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="24" font-weight="720" fill="#B45309">Firebolt query profile</text>
+  <rect x="606" y="522" width="300" height="62" rx="18" fill="#FFF4D8" stroke="#B45309" stroke-width="2" />
+  <text x="628" y="558" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="24" font-weight="720" fill="#B45309">Trino second reader</text>
+  <path d="M560 236 L205 328" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)" />
+  <path d="M560 236 L560 328" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)" />
+  <path d="M560 236 L915 328" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)" />
+  <path d="M205 450 L332 522" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-amber)" />
+  <path d="M560 450 L416 522" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-amber)" />
+  <path d="M914 450 L790 522" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-amber)" />
+  <rect x="56" y="628" width="1008" height="42" rx="21" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="1.5" />
+  <text x="560.0" y="656" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="560" fill="#667085">Same data, same query, same translation tool. The two XTable tables differ only by physical layout.</text>
+</svg>

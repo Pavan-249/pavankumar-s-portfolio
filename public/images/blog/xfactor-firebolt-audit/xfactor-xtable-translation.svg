@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790" role="img">
+  <defs><marker id="arrow-bg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FBFAF7" /></marker>
+<marker id="arrow-panel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFFFFF" /></marker>
+<marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2937" /></marker>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#667085" /></marker>
+<marker id="arrow-line" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C9C3B8" /></marker>
+<marker id="arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1F3F0" /></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#6D28D9" /></marker>
+<marker id="arrow-purple_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#F1EAFE" /></marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#047857" /></marker>
+<marker id="arrow-green_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#E7F5EE" /></marker>
+<marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#BE123C" /></marker>
+<marker id="arrow-red_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FDECEF" /></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#B45309" /></marker>
+<marker id="arrow-amber_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#FFF4D8" /></marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1D4ED8" /></marker>
+<marker id="arrow-blue_fill" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#EAF1FF" /></marker></defs>
+  <rect x="1.5" y="1.5" width="1117" height="787" rx="24" fill="#FBFAF7" stroke="#C9C3B8" stroke-width="3" />
+  <text x="56" y="66" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="38" font-weight="760" fill="#1F2937">Metadata path used for pruning</text>
+  <text x="56" y="104" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="560" fill="#667085">The diagram follows one data file from Hudi statistics to an Iceberg manifest entry.</text>
+  <rect x="56" y="156" width="246" height="112" rx="18" fill="#F1F3F0" stroke="#C9C3B8" stroke-width="2" />
+  <text x="78" y="192" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#1F2937">Hudi base file</text>
+  <text x="78" y="224" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="21" font-weight="560" fill="#667085">Parquet footer has</text>
+  <text x="78" y="252" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="21" font-weight="560" fill="#667085">min, max, nulls, count</text>
+  <rect x="360" y="156" width="300" height="112" rx="18" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="2" />
+  <text x="382" y="192" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="24" font-weight="720" fill="#1F2937">HudiFileStatsExtractor</text>
+  <text x="382" y="224" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="19" font-weight="560" fill="#667085">metadata table disabled</text>
+  <text x="382" y="249" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="19" font-weight="560" fill="#667085">Parquet footer fallback</text>
+  <rect x="732" y="156" width="332" height="112" rx="18" fill="#F1F3F0" stroke="#C9C3B8" stroke-width="2" />
+  <text x="754" y="192" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#1F2937">ColumnStat</text>
+  <text x="754" y="224" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="560" fill="#667085">Range(min, max)</text>
+  <text x="754" y="251" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="20" font-weight="560" fill="#667085">values, nulls, size</text>
+  <rect x="146" y="380" width="332" height="116" rx="18" fill="#E7F5EE" stroke="#047857" stroke-width="2" />
+  <text x="168" y="416" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#047857">Column metrics</text>
+  <text x="168" y="448" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="560" fill="#667085">IcebergColumnStatsConverter</text>
+  <text x="168" y="470" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="560" fill="#667085">.toIceberg()</text>
+  <text x="168" y="492" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="560" fill="#667085">lower_bounds / upper_bounds</text>
+  <rect x="642" y="380" width="332" height="116" rx="18" fill="#F1EAFE" stroke="#6D28D9" stroke-width="2" />
+  <text x="664" y="416" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="25" font-weight="720" fill="#6D28D9">Partition tuple</text>
+  <text x="664" y="448" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="560" fill="#667085">partitionSpec:</text>
+  <text x="664" y="470" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="560" fill="#667085">pickup_month:VALUE</text>
+  <text x="664" y="492" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="560" fill="#667085">identity(pickup_month)</text>
+  <rect x="300" y="560" width="520" height="92" rx="18" fill="#EAF1FF" stroke="#1D4ED8" stroke-width="2" />
+  <text x="322" y="596" text-anchor="start" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="26" font-weight="720" fill="#1D4ED8">Iceberg manifest entry</text>
+  <text x="322" y="628" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">per data file:</text>
+  <text x="322" y="652" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' font-size="18" font-weight="560" fill="#667085">lower_bounds, upper_bounds, partition tuple</text>
+  <path d="M302 212 L360 212" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)" />
+  <path d="M660 212 L732 212" fill="none" stroke="#667085" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-muted)" />
+  <path d="M898 268 L312 380" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-green)" />
+  <path d="M898 268 L808 380" fill="none" stroke="#6D28D9" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)" />
+  <path d="M312 496 L430 560" fill="none" stroke="#047857" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-green)" />
+  <path d="M808 496 L690 560" fill="none" stroke="#6D28D9" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-purple)" />
+  <rect x="56" y="718" width="1008" height="42" rx="21" fill="#FFFFFF" stroke="#C9C3B8" stroke-width="1.5" />
+  <text x="560.0" y="746" text-anchor="middle" font-family='Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18" font-weight="560" fill="#667085">XTable preserves the pruning surface. It cannot improve the source layout those statistics describe.</text>
+</svg>
